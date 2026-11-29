@@ -7,7 +7,7 @@
   "minAndroidSdk": 24,
   "minAppVersion": "2026.10.45",
   "entryClass": "kiosk.xmas.VillagePlugin",
-  "description": "An animated pixel art screensaver of a snowy Christmas village that follows the time of day: daylight and drifting clouds by day, a glowing sunset, then moonlight, twinkling stars and Santa's sleigh at night. Snow falls, the tree lights twinkle, the chimneys smoke and the river shimmers. Settings for sunrise and sunset times, snow from none to a blizzard, how often Santa flies past, how fast the picture scrolls, and an optional clock and Christmas countdown in pixel lettering. Select Christmas Village under Screensaver > Screensaver mode.",
+  "description": "An animated pixel art screensaver of a snowy Christmas village that follows the time of day: daylight and drifting clouds by day, a glowing sunset, then moonlight and twinkling stars at night. Santa's sleigh flies past day and night, snow falls, the tree lights twinkle, the chimneys smoke and the river shimmers. Settings for sunrise and sunset times, snow from none to a blizzard, how often Santa flies past, how fast the picture scrolls, and an optional clock and Christmas countdown in pixel lettering. Select Christmas Village under Screensaver > Screensaver mode.",
   "author": "MozKaboom",
   "license": "Apache-2.0",
   "capabilities": [
@@ -98,7 +98,7 @@
         "Every 30 minutes"
       ],
       "group": "Scene",
-      "description": "How often Santa's sleigh crosses the sky at night. He also flies past soon after the screensaver starts."
+      "description": "How often Santa's sleigh crosses the sky, day or night. He also flies past soon after the screensaver starts."
     },
     {
       "key": "scroll",

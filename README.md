@@ -1,6 +1,6 @@
 # Christmas Village
 
-A [Kiosk Satellite](https://kiosksatellite.com) screensaver: an animated pixel art Christmas village that follows the time of day. By day the sun shines on the snow and clouds drift past. Towards sunset the sky turns orange and pink, and at night the moon comes up, the stars twinkle and Santa's sleigh flies across the sky. All day long the snow falls, the tree lights twinkle, the chimneys smoke and the river shimmers.
+A [Kiosk Satellite](https://kiosksatellite.com) screensaver: an animated pixel art Christmas village that follows the time of day. By day the sun shines on the snow and clouds drift past. Towards sunset the sky turns orange and pink, and at night the moon comes up and the stars twinkle. Day and night Santa's sleigh flies across the sky, the snow falls, the tree lights twinkle, the chimneys smoke and the river shimmers.
 
 ![Christmas Village at night: a snowy pixel art village under a full moon, with a lit Christmas tree, a snowman and a countdown to Christmas at the top](https://raw.githubusercontent.com/MozKaboom/Christmas-countdown-pixel-art-screensaver/main/docs/screenshots/night.webp)
 
@@ -49,7 +49,7 @@ Open **Settings > Plugin Manager**, choose **Christmas Village** and change any 
 | Setting | Choices | Default | What it does |
 | --- | --- | --- | --- |
 | Snow | None, Light, Steady, Blizzard | Steady | How much snow falls. A blizzard is thick, fast and blows sideways. |
-| Santa flies past | Never, every 1, 2, 5, 10 or 30 minutes | Every 2 minutes | How often Santa's sleigh crosses the night sky. He also flies past soon after the screensaver starts. He only flies at night. |
+| Santa flies past | Never, every 1, 2, 5, 10 or 30 minutes | Every 2 minutes | How often Santa's sleigh crosses the sky, by day and by night. He also flies past soon after the screensaver starts. |
 | Scroll speed | 0 (no scroll), 1, 2, 3 | 3 | How fast the picture drifts from side to side. **0** keeps it still, centred on the village. **1** and **2** are a third and two thirds of the full speed. **3** is the fastest. |
 
 ### Clock and countdown

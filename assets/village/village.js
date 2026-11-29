@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Christmas Village: a pixel art village that follows the time of day, with falling snow,
-// twinkling tree lights and stars, chimney smoke, a shimmering river and Santa's sleigh at night.
+// twinkling tree lights and stars, chimney smoke, a shimmering river and Santa's sleigh.
 (function () {
   'use strict';
   var S = window.SPOTS, W = S.size[0], H = S.size[1];
@@ -340,35 +340,60 @@
   }
 
   // ---- Santa ---------------------------------------------------------------------------------
-  // At night the sleigh crosses the sky every minute or two, trailing sparkles. It flies low,
+  // Day and night the sleigh crosses the sky every minute or two, trailing sparkles. It flies low,
   // behind the chimney smoke, the snow, the trees and the roofs.
   var SLEIGH_W = 257, SLEIGH_H = 136;
-  var flight = null, nextFlight = 8, trail = [];
+  var flight = null, nextFlight = 8, trail = [], flights = 0, flightsDrawn = 0;
+  // The sky mask with a clear margin wide enough for the whole sleigh either side.
+  var SKY_PAD_X = 2 * Math.ceil(SLEIGH_W / P), SKY_PAD_Y = 2 * Math.ceil(SLEIGH_H / P), skyFrame = null;
+  function makeSkyFrame() {
+    var c = document.createElement('canvas');
+    c.width = GW + 2 * SKY_PAD_X; c.height = GH + 2 * SKY_PAD_Y;
+    c.getContext('2d').drawImage(skyMask, SKY_PAD_X, SKY_PAD_Y);
+    skyFrame = c;
+  }
+  if (skyMask.complete && skyMask.naturalWidth) makeSkyFrame();
+  skyMask.addEventListener('load', makeSkyFrame);
+  function santaState() {
+    if (!santaEvery) return 'santa off';
+    return 'santa ' + (flight ? 'flying ' + Math.round(100 * flight.age / flight.life) + '%' : 'next in ' + Math.max(0, Math.round(nextFlight)) + 's') +
+      '  every ' + santaEvery + 's  flights ' + flights + ' drawn ' + flightsDrawn;
+  }
   function drawSanta(dt, n) {
     if (!santaEvery) return;
     if (!flight) {
-      if (n > 0.6) nextFlight -= dt;
-      if (nextFlight <= 0) { flight = { age: 0, life: 17, y: rand(120, 165) }; nextFlight = santaEvery * rand(0.85, 1.15); }
+      nextFlight -= dt;
+      if (nextFlight <= 0) { flights++; flight = { age: 0, life: 17, y: rand(120, 165) }; nextFlight = santaEvery * rand(0.85, 1.15); }
     }
     if (flight) {
       flight.age += dt;
       var k = flight.age / flight.life;
-      if (k >= 1) { flight = null; sleighCanvas.style.display = 'none'; }
-      else {
+      if (k >= 1) {
+        // Wiped and left in place rather than hidden: some WebViews never show a canvas again
+        // once it has been hidden and shown.
+        flight = null;
+        sctx.globalCompositeOperation = 'source-over';
+        sctx.clearRect(0, 0, SLEIGH_W, SLEIGH_H);
+        sleighCanvas.style.transform = 'translate(' + (-2 * SLEIGH_W) + 'px,0px)';
+      } else {
         var x = Math.round((-SLEIGH_W + k * (W + SLEIGH_W * 1.1)) / P) * P;
         var y = Math.round((flight.y - 40 * Math.sin(k * Math.PI) + 5 * Math.sin(flight.age * 5)) / P) * P;
         if (sleighImg.complete && sleighImg.naturalWidth) {
           sctx.globalCompositeOperation = 'source-over';
           sctx.clearRect(0, 0, SLEIGH_W, SLEIGH_H);
           sctx.drawImage(sleighImg, 0, 0, SLEIGH_W, SLEIGH_H);
-          if (skyMask.complete && skyMask.naturalWidth) {
-            // Cut away whatever is in front of the sky here: trees, roofs, hills.
+          if (skyFrame) {
+            // Cut away whatever is in front of the sky here: trees, roofs, hills. The mask has a
+            // clear margin all round, so the part read from it is always inside it, as some
+            // WebViews draw nothing at all for a part that reaches past an image's edge.
+            var mx = Math.max(0, Math.min(skyFrame.width - SLEIGH_W / P, x / P + SKY_PAD_X));
+            var my = Math.max(0, Math.min(skyFrame.height - SLEIGH_H / P, y / P + SKY_PAD_Y));
             sctx.imageSmoothingEnabled = false;
             sctx.globalCompositeOperation = 'destination-in';
-            sctx.drawImage(skyMask, x / P, y / P, SLEIGH_W / P, SLEIGH_H / P, 0, 0, SLEIGH_W, SLEIGH_H);
+            sctx.drawImage(skyFrame, mx, my, SLEIGH_W / P, SLEIGH_H / P, 0, 0, SLEIGH_W, SLEIGH_H);
             sctx.globalCompositeOperation = 'source-over';
           }
-          sleighCanvas.style.display = 'block';
+          if (flight.age === dt) flightsDrawn++;
           sleighCanvas.style.transform = 'translate(' + x + 'px,' + y + 'px)';
         }
         if (Math.random() < dt * 25) trail.push({ x: (x + 26) / P + rand(-1, 1), y: (y + 90) / P + rand(-1, 1), age: 0, life: rand(0.8, 1.6) });
@@ -564,6 +589,7 @@
       'scale ' + scale.toFixed(3) + ' spare ' + Math.round(spareX) + ',' + Math.round(spareY),
       'frames/s ' + fps + '  time ' + Math.floor(m / 60) + ':' + ('0' + Math.floor(m % 60)).slice(-2) + '  daylight ' + d.toFixed(2),
       'night ' + img(nightImg) + '  day ' + img(dayImg) + '  sky ' + img(skyMask) + '  sleigh ' + img(sleighImg),
+      santaState(),
       'settings ' + JSON.stringify(opts),
       errors.length ? 'errors: ' + errors.slice(-3).join(' | ') : 'no errors',
       navigator.userAgent
